@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "GoGuardian Block Indicator",
+  "version": "2.0.0",
+  "description": "Shows whether links are blocked by GoGuardian policy",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://policy.goguardian/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "goguardianicon.svg",
+      "48": "goguardianicon.svg",
+      "128": "goguardianicon.svg"
+    }
+  },
+  "icons": {
+    "16": "goguardianicon.svg",
+    "48": "goguardianicon.svg",
+    "128": "goguardianicon.svg"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["goguardianicon.svg"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+/* GoGuardian Block Indicator Styles */
+
+/* Hover tooltip indicator */
+#gg-block-indicator {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+#gg-block-indicator.gg-blocked {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #dc2626;
+}
+
+#gg-block-indicator.gg-unblocked {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #16a34a;
+}
+
+#gg-block-indicator.gg-checking {
+  background: #fefce8;
+  border: 1px solid #fde047;
+  color: #ca8a04;
+}
+
+#gg-block-indicator .gg-ind-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+#gg-block-indicator .gg-ind-text {
+  font-weight: 600;
+}
+
+#gg-block-indicator .gg-ind-domain {
+  font-size: 10px;
+  opacity: 0.7;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Inline block icon next to links */
+.gg-inline-block-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  vertical-align: middle;
+  width: 14px;
+  height: 14px;
+  cursor: help;
+  position: relative;
+}
+
+.gg-inline-block-icon img {
+  width: 14px;
+  height: 14px;
+}
+
+/* Google search specific styles */
+.gg-google-result .gg-inline-block-icon {
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Google search result containers */
+.gg-google-result h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Tooltip for inline icons */
+.gg-inline-block-icon::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 2147483647;
+}
+
+.gg-inline-block-icon:hover::after {
+  opacity: 1;
+}
+
+/* Loading spinner */
+.gg-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fde047;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: gg-spin 0.6s linear infinite;
+}
+
+@keyframes gg-spin {
+  to { transform: rotate(360deg); }
+}
